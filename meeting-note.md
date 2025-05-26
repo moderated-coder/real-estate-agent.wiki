@@ -36,6 +36,7 @@
   - 해결방법
     - 질문주신게 offset방식으로 데이터를 조회할 때 일어나는 성능문제에 대해 말씀해주신거같은데 [offset vs non-offset](https://taegyunwoo.github.io/tech/Tech_DBPagination)
     - 데이터 조회에서 where을 사용해서 다중조건을 처리하고 마지막 정렬방식에 대해서 cursor(non-offset)방식으로 처리하는게 좋아보입니다
+    - 프론트에서 쿼리 스트링으로 GET /listings?cursor_deposit=300000&cursor_id=12345 이렇게 요청하면 이걸 기반으로 백엔드에서 데이터베이스를 조회하면 될 것같습니다
     - mysql 쿼리문을 예시로 들면
     - ```sql
       SELECT *
