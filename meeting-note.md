@@ -33,3 +33,17 @@
     - 매물들마다 index를 부여해놓고 pagination 요청정보에 따라 가져오는 기능이 필요함.
     - 그런데, 필터링 조건을 바꾸면 전체 매물의 순서가 달라지므로 index를 부여하는게 의미가 없는것 같습니다.
     - 어떻게 해결해볼 수 있을까요?
+  - 해결방법
+    - 질문주신게 offset방식으로 데이터를 조회할 때 일어나는 성능문제에 대해 말씀해주신거같은데 [offset vs non-offset](https://taegyunwoo.github.io/tech/Tech_DBPagination)
+    - 데이터 조회에서 where을 사용해서 다중조건을 처리하고 마지막 정렬방식에 대해서 cursor(non-offset)방식으로 처리하는게 좋아보입니다
+    - mysql 쿼리문을 예시로 들면
+    - ```sql
+      SELECT *
+      FROM Listings
+      WHERE gu IN ('마포구', '구로구')
+        AND price_type = '전세'
+        AND building_type = '빌라'
+        AND (deposit > 300000 OR (deposit = 300000 AND id > 12345))
+      ORDER BY deposit ASC, id ASC
+      LIMIT 20;
+     - 이렇게 해결 가능할 것 같습니다
