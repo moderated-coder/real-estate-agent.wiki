@@ -46,4 +46,4 @@
         AND (deposit > 300000 OR (deposit = 300000 AND id > 12345))
       ORDER BY deposit ASC, id ASC
       LIMIT 20;
-     - 이렇게 해결 가능할 것 같습니다
+     - 이렇게 해결이 가능할 것 같습니다
